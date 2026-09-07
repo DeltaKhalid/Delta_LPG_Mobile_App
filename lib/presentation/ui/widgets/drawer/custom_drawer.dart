@@ -1,4 +1,5 @@
 
+import 'package:delta_lpg_product_sale/presentation/ui/home_dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -306,7 +307,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
               title: const Text('Home'),
               onTap: () {
                 print("Home 1 is Clicked");
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeScreen(),),);
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeDashboardScreen(),),);
                 // Get.to(
                 //       () => const HomeScreen(),
                 //   transition: Transition.fadeIn,
@@ -333,7 +334,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
               onTap: () {
                 print("Payment Menu is Clicked");
                 //Navigator.push(context, MaterialPageRoute(builder: (context) => const NewPaymentScreen(),),);
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeScreen(),),);
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeDashboardScreen(),),);
                 //Navigator.of(context).push(CustomRouteBuilder(MaterialPageRoute(builder: (context) => const CustomerListScreen(),),),);
               },
             ),
@@ -376,7 +377,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
               title: const Text('Leave Application'),
               onTap: () {
                 print("Leave Application");
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeScreen(),),);
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeDashboardScreen(),),);
 
                 // Get.to(
                 //       () => const LeaveApplicationScreen(),
