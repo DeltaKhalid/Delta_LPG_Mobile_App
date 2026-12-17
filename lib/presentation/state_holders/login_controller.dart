@@ -16,45 +16,36 @@ class LoginController extends GetxController {
   String? errorMessage;
 
   Future<bool> loginAPI(String userName, String password) async {
-
     print('login GetX controller is called');
     _loginAPiCallInProgress = true;
     update();
 
-    Map<String, String> requestBody = {
-      "zemail": "000001@bulkcortrading.com", // was hardcoded before
-      "zid": userName, // TODO: confirm with backend if this is always fixed, or should vary per user/business
-      "xpassword": password,
+    Map<String, dynamic> requestBody = {
+      "username": userName,
+      "password": password,
     };
-    // Map<String, String> requestBody = {
-    //   "zemail": email.trim(),
-    //   "zid": "100000", // TODO: confirm with backend if this is always fixed, or should vary per user/business
-    //   "xpassword": password,
-    // };
 
-    final NetworkResponse response = await NetworkCaller().postFormRequest(Urls.login, requestBody, isLogin: true);
+    final NetworkResponse response = await NetworkCaller().postRequest(
+      Urls.login,
+      requestBody,
+      isLogin: true,
+      authHeader: '8b6e3d2c29b377667d3435a033c26c93dd34d0c1',
+    );
 
-    print('9999 : ${response.body}');
-    log('data 2 : ${response.body}');
+    print('Response: ${response.body}');
 
     _loginAPiCallInProgress = false;
-    update(); // update UI
+    update();
 
     if (response.isSuccess) {
       LoginModel model = LoginModel.fromJson(response.body!);
-      print('Name : ${model.data?.user?.xname}');
-      print('Email : ${model.data?.user?.zemail}');
-      print('User VAN : ${model.data?.user?.xwh}');
-      print('Access Token : ${model.data?.accessToken}');
-
+      print('Username : ${model.data?.username}');
+      print('Name     : ${model.data?.firstName}');
+      print('VAN      : ${model.data?.xwh}');
+      print('Token    : ${model.token}');
       await AuthUtility.saveUserInfo(model);
-
-      print('Name from SharedPreference: ${AuthUtility.userInfo.data?.user?.xname}');
-      print('VAN from SharedPreference: ${AuthUtility.userInfo.data?.user?.xwh}');
-
       return true;
     } else {
-      //errorMessage = response.errorMessage ?? 'Incorrect User Name or Password';
       return false;
     }
   }

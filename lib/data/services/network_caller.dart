@@ -57,7 +57,7 @@ class NetworkCaller {
   Future<NetworkResponse> getRequest(String url) async {
     try {
       Response response = await get(Uri.parse(url), headers: {
-        'token': AuthUtility.userInfo.data?.accessToken.toString() ?? '',
+        'token': AuthUtility.userInfo.token ?? '',
       });
       log(response.statusCode.toString());
       log('massage 111 : ${response.statusCode}');
@@ -119,17 +119,11 @@ class NetworkCaller {
     String tokenHead = 'Token ';
 
     //String token = AuthUtility.userInfo.token.toString();
-    String token = AuthUtility.userInfo.data?.accessToken.toString() ?? '';
-
-
-    //String fullToken = 'Token ${AuthUtility.userInfo.token.toString()}';
-    String fullToken = AuthUtility.userInfo.data?.accessToken.toString() ?? '';
+    String token = AuthUtility.userInfo.token ?? '';
 
     try{
       Response response = await get(Uri.parse(url), headers: {
-        //'token': AuthUtility.userInfo.token.toString(),
-
-        'Authorization': 'Token $token',   ///*** it is worked, but when new install it is not work
+        'Authorization': 'Token $token',
       });
       log(response.statusCode.toString());
       log('massage 111 : ${response.statusCode}');
@@ -159,17 +153,18 @@ class NetworkCaller {
   }
 
   ///---------- POST Request ----------///
-  Future<NetworkResponse> postRequest(String url, Map<String, dynamic> body, {bool isLogin = false}) async {
+  Future<NetworkResponse> postRequest(String url, Map<String, dynamic> body, {bool isLogin = false, String? authHeader}) async {
     try {
       log('Request URL: $url');
       log('Request Body: ${jsonEncode(body)}');
+
+      final String auth = authHeader ?? 'Token ${AuthUtility.userInfo.token ?? ''}';
 
       Response response = await post(
         Uri.parse(url),
         headers: {
           'Content-Type': 'application/json',
-          //'Authorization': AuthUtility.userInfo.token.toString(),
-          'Authorization': AuthUtility.userInfo.data?.accessToken.toString() ?? '',
+          'Authorization': auth,
         },
         body: jsonEncode(body),
       );
@@ -182,8 +177,7 @@ class NetworkCaller {
       if (response.statusCode == 200 || response.statusCode == 201) {
         return NetworkResponse(true, response.statusCode, responseBody, null);
       } else {
-        // Update the `responseError` with the error message from the response body
-        responseError = responseBody['data']?['error'] ?? 'Unknown error occurred';
+        responseError = responseBody['message'] ?? responseBody['data']?['error'] ?? 'Unknown error occurred';
         log('Error Message: $responseError');
       }
 
@@ -264,27 +258,15 @@ class NetworkCaller {
   ///---------- POST Request With Token ----------///
   Future<NetworkResponse> postRequestWithToken(String url, Map<String, dynamic> body, {bool isLogin = false}) async{
 
-    String tokenHead = 'Token ';
+    String token = AuthUtility.userInfo.token ?? '';
 
-    //String token = AuthUtility.userInfo.token.toString();
-    String token = AuthUtility.userInfo.data?.accessToken.toString() ?? '';
-
-    //String fullToken = 'Token ${AuthUtility.userInfo.token.toString()}';
-    String fullToken = AuthUtility.userInfo.data?.accessToken.toString() ?? '';
-
-    //Map<String, dynamic>? decodedResponse;
     try{
       log('body content : ${body.toString()}');
       Response response = await post(
         Uri.parse(url),
-        //headers: {'Content-Type': 'application/json'},
         headers: {
           'Content-Type': 'application/json',
-          //'token': AuthUtility.userInfo.token.toString(),     ///*** for sending token through Header
-
-          //'Authorization': 'Token 8b6e3d2c29b377667d3435a033c26c93dd34d0c1',     ///*** for sending token through Header  /// It is worked
-          //'Authorization': 'fullToken',     ///*** for sending token through Header
-          'Authorization': 'Token $token',   ///*** it is worked, but when new install it is not work
+          'Authorization': 'Token $token',
 
         },
         body: jsonEncode(body),
@@ -338,8 +320,7 @@ class NetworkCaller {
   ///---------- PUT Request with Token ----------///
   Future<NetworkResponse> putRequestWithToken(String url, Map<String, dynamic> body) async {
 
-    //String token = AuthUtility.userInfo.token.toString();
-    String token = AuthUtility.userInfo.data?.accessToken.toString() ?? '';
+    String token = AuthUtility.userInfo.token ?? '';
 
     try {
       log('body content : ${body.toString()}');

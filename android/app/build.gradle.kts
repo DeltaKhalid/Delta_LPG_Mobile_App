@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.delta_lpg_product_sale"
-    compileSdk = 35
+    compileSdk = 36
     ndkVersion = "27.0.12077973"
 
     compileOptions {

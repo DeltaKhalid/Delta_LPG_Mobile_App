@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
   ///---------- Form Validation ----------///
   final GlobalKey<FormState> _formState = GlobalKey<FormState>();
 
-  /// -------------------------------------- All Variables --------------------------------
+  /// -------------------------------------- All Variables -------------------------------- ///
   bool _loginAPiCallInProgress = false;
 
 
@@ -145,6 +145,8 @@ class _LoginScreenState extends State<LoginScreen> {
   //   _passwordTEController.clear();
   // }
 
+
+
   /// =============================================================== Login API Call =========================================== ///
 
 
@@ -159,7 +161,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
     Map<String, String> requestBody = {
       //"zemail": _userNameTEController.text.trim(), // was hardcoded before
-      "zemail": "000001@bulkcortrading.com", // was hardcoded before
+
+      //"zemail": "000001@bulkcortrading.com", // was hardcoded before
+
       //"zid": "100000", // confirm this is fixed, or make it a field if it varies per user
       "zid": _userNameTEController.text.trim(), // confirm this is fixed, or make it a field if it varies per user
       "xpassword": _passwordTEController.text,
@@ -183,13 +187,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (response.isSuccess) {
       LoginModel model = LoginModel.fromJson(response.body!);
-      print('Name : ${model.data?.user?.xname}');
-      print('Email : ${model.data?.user?.zemail}');
-      print('User VAN : ${model.data?.user?.xwh}');
-      print('Access Token : ${model.data?.accessToken}');
+      print('Username : ${model.data?.username}');
+      print('Name     : ${model.data?.firstName}');
+      print('VAN      : ${model.data?.xwh}');
+      print('Token    : ${model.token}');
       await AuthUtility.saveUserInfo(model);
-      print('Name from SharedPreference: ${AuthUtility.userInfo.data?.user?.xname}');
-      print('VAN from SharedPreference: ${AuthUtility.userInfo.data?.user?.xwh}');
+      print('VAN from SharedPreference: ${AuthUtility.userInfo.data?.xwh}');
 
       if (mounted) {
         Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => const HomeScreen()), (route) => false);
